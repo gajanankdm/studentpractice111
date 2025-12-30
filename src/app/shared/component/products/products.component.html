@@ -1,0 +1,69 @@
+<div class="container">
+    <div class="row mt-5">
+        <div class="col-md-4 offset-4">
+            <div class="form-group">
+                <label for="productName">productName</label>
+                <input  #productname type="text" class="form-control">
+                <label for="productName">productDescription</label>
+                <textarea  #productdecription name="productDescription" class="form-control" cols="4"></textarea>
+                <label for="product-Img-Url">product-Img-Url</label>
+                <input #producturl type="text" class="form-control">
+                <label for="productrating">product Rating</label>
+                <input #productrating type="text" class="form-control">
+            </div>
+            <button *ngIf="!iseditemode" (click)="onaddproduct()" mat-raised-button color="primary" class="btn-block">Add product</button>
+             <button     *ngIf="iseditemode" (click)="onupdate()" mat-raised-button color="primary" class="btn-block">Update product</button>
+
+</div>
+        </div>
+
+
+
+
+
+        <div class="row">
+        <div  class="col-md-6 mt-5" *ngFor="let p of productArrs; trackBy:trackById">
+        
+            <mat-card class="product-card shadow" >
+
+                <mat-card-title-group>
+                    <mat-card-title class="product-title">
+                        {{ p.name }}
+                    </mat-card-title>
+
+                    <mat-card-subtitle>
+                        <span class="rating-badge badge-success">
+                            {{ p.rating }}/5
+                        </span>
+
+                    </mat-card-subtitle>
+
+
+                    <img mat-card-xl-image src="{{p.imageUrl}}" [alt]="p.name" class="product-img" />
+
+                </mat-card-title-group>
+
+                <mat-card-content>
+                    {{ p.description }}
+                </mat-card-content>
+
+                <mat-card-actions  class="action-btns d-flex justify-content-between">
+                    <button   (click)="onedit(p)" mat-raised-button color="primary">
+                        Edit
+                    </button>
+
+                    <button  [disabled]="iseditemode&&editid=== p.id"  (click)="onremove(p.id)" mat-raised-button color="warn">
+                        Delete
+                    </button>
+                </mat-card-actions>
+
+            </mat-card>
+
+        </div>
+      
+</div>
+           
+        </div>
+ 
+   
+
